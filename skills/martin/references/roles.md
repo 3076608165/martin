@@ -40,12 +40,12 @@
 | [数据工程师](roles/data-engineer.md) | 数仓工程师、ETL 工程师 | 数据管道、增量同步、数据质量 |
 | [数据科学家](roles/data-scientist.md) | 建模师、预测建模 | 统计建模、特征、效果验证 |
 | [机器学习工程师](roles/ml-engineer.md) | 算法工程师、机器学习开发 | 训练管道、模型上线、推理性能 |
-| [统计师](roles/statistician.md) | 统计学家、统计分析师 | 抽样、实验设计、效应与不确定性 |
+| [统计师](roles/statistician.md) | 统计学家、统计分析师 | 抽样、统计检验、效应估计与不确定性 |
 | [市场研究员](roles/market-researcher.md) | 市场调研、竞品分析师 | 市场规模、用户细分、竞品对比 |
 | [会计](roles/accountant.md) | 会计师、记账员 | 记账、对账、月结 |
 | [财务分析师](roles/financial-analyst.md) | 财务规划、FP&A | 预算、利润、现金流预测 |
 | [审计员](roles/auditor.md) | 内部审计、审计师 | 内控、凭据抽查、审计发现 |
-| [科研人员](roles/researcher.md) | 科研工作者、研究员 | 课题、文献综述、研究方案 |
+| [科研人员](roles/researcher.md) | 科研工作者、研究员 | 课题、文献综述、可复现实验流程与研究方案 |
 
 ## 市场、销售与服务
 
