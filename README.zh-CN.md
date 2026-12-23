@@ -6,6 +6,22 @@
 
 [职业索引](skills/martin/references/roles.md) · [对照评测](tests/benchmark/README.md) · [版本 0.2.0](CHANGELOG.md) · [MIT 许可](LICENSE)
 
+## 换一道题，改进还在吗？
+
+**11 道新题首次比较时，得分从 32 提高到 38，满分 44。** 5 个职业提高、6 个持平，没有下降。同一批职业在用于修改提示词的原题上从 32 分提高到 43 分。换题后，提升幅度从 11 分缩小到 6 分。
+
+| 历史对照 · 同一批 11 个职业 | 修订前 | 修订后 | 变化 |
+| --- | ---: | ---: | ---: |
+| 用于修改提示词的原题 | 32 / 44 | 43 / 44 | +11 |
+| **首次使用的新题** | **32 / 44** | **38 / 44** | **+6** |
+| 后续修订后再次使用同一批新题 | 31 / 44 | 42 / 44 | +11 |
+
+这轮新题只覆盖此前修订的 41 个职业中的 11 个。它们因首测表现较弱而入选，每个职业只换了一道题。题目难度和评分波动都可能影响这 5 分差距。新题后来也参与了修订，因此 31 → 42 属于同题复测，不能当成第二次独立验证。
+
+[查看逐题对照和评分历史](tests/evaluation/README.md#同一批职业换题后表现如何) · [原始得分](tests/evaluation/cases.json)
+
+下方另有一轮[20 题重复评测](#20-题重复评测)，专门比较本版深度提示词。两位评审给新版的总分都低于旧版。
+
 ## 从同一个问题看两种判断
 
 > `$martin /compare 产品经理 测试工程师` 图书室只有 2 人天做预约，每人最多订 1 张桌，不能保存学号。今晚给管理员看什么？
@@ -33,7 +49,7 @@
 
 在 Codex 中发送这句话安装本版。
 
-> 请用 $skill-installer 从 GitHub 仓库 3076608165/martin 的 codex/martin-deep-benchmark 分支安装 skills/martin。
+> 请用 $skill-installer 从 GitHub 仓库 3076608165/martin 的 main 分支安装 skills/martin。
 
 也可以将 [skills/martin](skills/martin) 整个文件夹复制到用户技能目录。Windows 默认路径是 `%USERPROFILE%\.codex\skills\martin`，macOS 和 Linux 默认路径是 `~/.codex/skills/martin`。若本地有自定义修改，先保留副本。重启 Codex 后用 `$martin /list deep` 检查。日常使用只需要读取 Markdown 文件。
 

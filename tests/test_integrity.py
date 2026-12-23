@@ -30,6 +30,25 @@ class IntegrityTest(unittest.TestCase):
                 else:
                     self.assertNotEqual(headings, expected)
 
+    def test_skill_links_to_catalog(self):
+        entry = (check.REFS.parent / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("references/roles.md", re.findall(r"\]\(([^)]+)\)", entry))
+        self.assertTrue((check.REFS / "roles.md").is_file())
+
+    def test_renamed_file_leaves_a_broken_link(self):
+        with tempfile.TemporaryDirectory() as d:
+            refs = Path(d) / "references"
+            shutil.copytree(check.REFS, refs)
+            self.assertEqual(check.check(refs), [])
+            old = refs / "roles/chef.md"
+            new = old.with_name("renamed-chef.md")
+            old.rename(new)
+            self.assertCountEqual(check.check(refs), ["缺文件 chef", "未索引 renamed-chef"])
+            index = refs / "roles.md"
+            text = index.read_text(encoding="utf-8")
+            index.write_text(text.replace("roles/chef.md", "roles/renamed-chef.md"), encoding="utf-8")
+            self.assertEqual(check.check(refs), [])
+
     def test_bad_catalogs(self):
         with tempfile.TemporaryDirectory() as d:
             refs = Path(d) / "references"

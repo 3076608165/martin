@@ -41,6 +41,25 @@ class EvaluationTest(unittest.TestCase):
         self.assertEqual(len(extra), 11)
         self.assertEqual({row["role"] for row in extra}, flagged)
 
+    def test_same_roles_on_original_and_new_scenarios(self):
+        by_id = {row["id"]: row for row in self.cases}
+        fresh = [row for row in self.cases if row["id"].startswith("H")]
+        originals = [by_id["T" + row["id"][1:]] for row in fresh]
+        for original, new in zip(originals, fresh):
+            self.assertEqual(original["role"], new["role"])
+            self.assertNotEqual(original["task"], new["task"])
+
+        def totals(rows, stage):
+            pairs = [(r[stage][0].count("1"), r[stage][1].count("1")) for r in rows]
+            return (sum(a for a, _ in pairs), sum(b for _, b in pairs),
+                    sum(a < b for a, b in pairs), sum(a == b for a, b in pairs),
+                    sum(a > b for a, b in pairs))
+
+        # Each pair is scored in its own round. The later run reused the new questions.
+        self.assertEqual(totals(originals, "retest"), (32, 43, 8, 3, 0))
+        self.assertEqual(totals(fresh, "retest"), (32, 38, 5, 6, 0))
+        self.assertEqual(totals(fresh, "full"), (31, 42, 7, 4, 0))
+
     def test_scores_and_answers(self):
         for row in self.cases:
             with self.subTest(case=row["id"]):

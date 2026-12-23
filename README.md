@@ -6,6 +6,22 @@
 
 [Role index](skills/martin/references/roles.md) · [Benchmark](tests/benchmark/README.md) · [Version 0.2.0](CHANGELOG.md) · [MIT license](LICENSE)
 
+## Did the improvements carry over to new tasks?
+
+**On 11 new scenarios, scores rose from 32 to 38 out of 44.** Five roles improved, six tied and none scored lower. On the original tasks for those same roles, scores rose from 32 to 43. The new tasks showed a smaller gain, 6 points versus 11.
+
+| Historical comparison · same 11 roles | Before | After | Change |
+| --- | ---: | ---: | ---: |
+| Original tasks used to revise the guides | 32 / 44 | 43 / 44 | +11 |
+| **New scenarios, first use** | **32 / 44** | **38 / 44** | **+6** |
+| Same scenarios after further revisions | 31 / 44 | 42 / 44 | +11 |
+
+The first comparison on new tasks covers 11 of the 41 roles revised in the earlier project. Those roles were selected for weak initial results. Each had only one new task. Differences in difficulty and scoring can affect the five-point gap. The later 31 → 42 comparison reused the questions after they had informed revisions, so it cannot independently confirm the first result.
+
+[Inspect the matched tasks and scoring history](tests/evaluation/README.md#同一批职业换题后表现如何) · [Raw scores](tests/evaluation/cases.json)
+
+The separate [20-task evaluation](#repeated-evaluation-on-20-tasks) below tested the new in-depth guides. Both reviewers gave them lower totals than the previous guides.
+
 ## One problem, two perspectives
 
 > `$martin /compare product-manager qa-engineer` We have two person-days to build library desk reservations. Each reader can book one desk at a time. We can't store student IDs. What should we show the librarian tonight?
@@ -33,7 +49,7 @@ The [skill instructions](skills/martin/SKILL.md) load the relevant role guides o
 
 Send this request to Codex to install this version.
 
-> Use $skill-installer to install skills/martin from the codex/martin-deep-benchmark branch of the GitHub repository 3076608165/martin.
+> Use $skill-installer to install skills/martin from the main branch of the GitHub repository 3076608165/martin.
 
 Alternatively, copy the entire [skills/martin](skills/martin) folder to your Codex skills directory. The default destination is `%USERPROFILE%\.codex\skills\martin` on Windows or `~/.codex/skills/martin` on macOS and Linux. Back up any local edits before replacing an existing installation. Restart Codex and run `$martin /list deep` to check the installation. The skill itself only needs to read Markdown files.
 
