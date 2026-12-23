@@ -11,7 +11,6 @@ class IntegrityTest(unittest.TestCase):
     def test_levels_and_sections(self):
         self.assertEqual(check.check(), [])
         index = (check.REFS / "roles.md").read_text(encoding="utf-8")
-        expected = ["适用与不适用", "必答问题", "常见失败模式", "交付骨架", "边界与追问"]
         for line in index.splitlines():
             match = check.ROW.fullmatch(line.rstrip())
             if not match:
@@ -19,16 +18,8 @@ class IntegrityTest(unittest.TestCase):
             _, rid, _, _, level = match.groups()
             text = (check.REFS / "roles" / (rid + ".md")).read_text(encoding="utf-8")
             with self.subTest(role=rid):
-                headings = re.findall(r"^## (.+)$", text, re.M)
-                if level == "deep":
-                    self.assertEqual(headings, expected)
-                    body = re.sub("^#.*$", "", text, flags=re.M)
-                    chars = len(re.findall("[一-鿿]", body))
-                    self.assertTrue(600 <= chars <= 1200, chars)
-                    for section in re.split("^## .+$", text, flags=re.M)[1:]:
-                        self.assertTrue(section.strip())
-                else:
-                    self.assertNotEqual(headings, expected)
+                self.assertEqual(level, "lite")
+                self.assertNotIn("## 交付骨架", text)
 
     def test_skill_links_to_catalog(self):
         entry = (check.REFS.parent / "SKILL.md").read_text(encoding="utf-8")
