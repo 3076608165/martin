@@ -1,75 +1,79 @@
-# 百变马丁 · Martin
+**English** · [简体中文](./README.zh-CN.md)
 
-用一个 Codex Skill 切换 100 种职业视角。说出你要的成果，让马丁选职业，或者直接点名。每个职业有独立的中文提示词，用来决定先检查什么、怎么处理材料、交付时核对什么。
+# Martin
 
-## 在同一段对话里试试
+Martin is a Codex skill that switches between **100 professional roles**. Describe what you want to produce, or choose a role by name. Each role has its own guide for working with the information you provide and checking the result.
 
-| 你输入的任务 | 马丁会怎么做 |
+## Try it in one conversation
+
+| Your message | What Martin does |
 | --- | --- |
-| `$martin 我的小书店这周只能做一个新功能，先做预约取书还是读书打卡？` | 产品经理分析用户阻碍、实施成本和验证办法 |
-| `把刚才的建议缩成一段话。` | 继续沿用产品经理的判断和已有资料 |
-| `改成给读者的到店取书通知，80 字以内。` | 切换到客服视角，交代时间、地点和遇到问题时怎么办 |
-| `$martin /role 测试工程师 给预约取书功能写一条最重要的回归用例。` | 按手动指定的职业给出操作、预期和核查依据 |
-| `$martin /auto 店员拿手机拍 15 秒预约取书宣传片，给我分镜。` | 恢复自动选择，用导演视角安排动作、时长和机位 |
+| `$martin My bookshop can build one feature this week. Should we add pickup reservations or a reading tracker?` | A product manager weighs customer needs, effort and how to test the choice. |
+| `Sum that up in one paragraph.` | Keeps the same role and reasoning while shortening the answer. |
+| `Now write a pickup notice for readers in under 40 words.` | Switches to customer support and covers when and where to collect the book and what to do if something goes wrong. |
+| `$martin /role qa-engineer Write the most important regression test for pickup reservations.` | Gives steps, expected behavior and evidence to check. |
+| `$martin /auto A staff member will film a 15-second promo on a phone. Give me a shot list.` | Returns to automatic selection. A director plans the action, timing and camera positions. |
 
-输入 `$martin /list` 浏览目录，或试试 `$martin /list 教育`。手动模式也接受英文 ID，例如 `$martin /role qa-engineer`。想核对选角时，在请求里加上“标出所选职业和英文 ID”。
+Use `$martin /list` to browse the catalog or `$martin /list education` to narrow it down. You can also ask Martin to include the selected role and its English ID in the answer.
 
-## 安装到 Codex
+## Install in Codex
 
-在 Codex 里发送下面这句话。
+Send this request to Codex.
 
-> 请用 $skill-installer 从 GitHub 仓库 3076608165/martin 安装 skills/martin。
+> Use $skill-installer to install skills/martin from the GitHub repository 3076608165/martin.
 
-也可以将 [skills/martin](skills/martin) 整个文件夹复制到用户技能目录。Windows 默认位置是 `%USERPROFILE%\.codex\skills\martin`，macOS 和 Linux 默认位置是 `~/.codex/skills/martin`。已有同名技能时先核对版本。
+Alternatively, copy the entire [skills/martin](skills/martin) folder to your Codex skills directory. The default destination is `%USERPROFILE%\.codex\skills\martin` on Windows or `~/.codex/skills/martin` on macOS and Linux. Back up any local edits before replacing an existing installation.
 
-## 职业目录
+## Browse the 100 roles
 
-| 领域 | 角色示例 |
+Each category links to the [role index](skills/martin/references/roles.md). The index and role guides are in Chinese. You can use English role IDs and ask for answers in English.
+
+| Category | Example roles |
 | --- | --- |
-| [产品与项目](skills/martin/references/roles.md#产品与项目) | 产品经理、交互设计师、采购专员 |
-| [软件与信息技术](skills/martin/references/roles.md#软件与信息技术) | 后端工程师、测试工程师、IT 支持专员 |
-| [数据、财务与研究](skills/martin/references/roles.md#数据财务与研究) | 数据分析师、会计、统计师 |
-| [市场、销售与服务](skills/martin/references/roles.md#市场销售与服务) | 电商运营、客服专员、公关专员 |
-| [设计、影视与创作](skills/martin/references/roles.md#设计影视与创作) | 导演、摄影师、视频剪辑师 |
-| [教育与语言](skills/martin/references/roles.md#教育与语言) | 小学教师、翻译、升学顾问 |
-| [人事、行政与专业服务](skills/martin/references/roles.md#人事行政与专业服务) | 招聘专员、律师、活动策划师 |
-| [餐饮、零售与出行](skills/martin/references/roles.md#餐饮零售与出行) | 烘焙师、旅行顾问、物流调度员 |
-| [制造、仓储与工程](skills/martin/references/roles.md#制造仓储与工程) | 仓库管理员、机械工程师、建筑师 |
-| [健康、生活与个人服务](skills/martin/references/roles.md#健康生活与个人服务) | 护士、园艺师、服装搭配师 |
+| [Product and project management](skills/martin/references/roles.md#产品与项目) | Product manager, interaction designer, procurement specialist |
+| [Software and IT](skills/martin/references/roles.md#软件与信息技术) | Backend developer, QA engineer, IT support specialist |
+| [Data, finance and research](skills/martin/references/roles.md#数据财务与研究) | Data analyst, accountant, statistician |
+| [Marketing, sales and support](skills/martin/references/roles.md#市场销售与服务) | E-commerce manager, sales representative, customer support specialist |
+| [Design, film and creative work](skills/martin/references/roles.md#设计影视与创作) | Director, photographer, video editor |
+| [Education and languages](skills/martin/references/roles.md#教育与语言) | Primary school teacher, translator, education advisor |
+| [HR, administration and professional services](skills/martin/references/roles.md#人事行政与专业服务) | Recruiter, lawyer, event planner |
+| [Food, retail and travel](skills/martin/references/roles.md#餐饮零售与出行) | Baker, barista, travel planner |
+| [Manufacturing, warehousing and engineering](skills/martin/references/roles.md#制造仓储与工程) | Warehouse keeper, mechanical engineer, architect |
+| [Health and personal services](skills/martin/references/roles.md#健康生活与个人服务) | Nurse, horticulturist, stylist |
 
-## 工作方式
+## How it works
 
-Codex 按[入口说明](skills/martin/SKILL.md)读取[职业索引](skills/martin/references/roles.md)，根据当前任务选择并读取对应的 Markdown 文件。角色由当前模型判断。修改同一份成果时沿用角色，交付目标改变时重新选择。跨会话可以再次输入 `$martin`。
+Codex follows the [skill instructions](skills/martin/SKILL.md), checks the [role index](skills/martin/references/roles.md) and reads the Markdown guide for the role it selects. It keeps the role when you revise the same work and reconsiders it when the deliverable changes. Start a new conversation with `$martin` to use the skill again.
 
-Skill 本身只依赖文件读取。职业提示词提供工作方法，模型可用的工具和权限由运行环境决定。医疗、法律等场景适合用来整理材料和准备咨询问题。
+Martin only needs to read files. Your Codex environment controls which tools and permissions are available. For medical or legal questions, use the guides to organize information and prepare questions for a qualified professional.
 
-## 94 个职业的对照测试
+## Evaluation across 94 roles
 
-加上此前试用的 6 个职业，100 个职业都有了任务样例。这轮给其余 94 个职业各出一道题，另用 11 道新题检查换个情境后能否用上同样的方法。共优化 41 份职业提示词，并细化了科研人员与统计师的分工。
+After an initial six-task pilot, we tested the remaining 94 roles with one task each. We also tried 11 new scenarios to see how the same methods worked in a different context. We revised 41 role guides and clarified when to choose a researcher or a statistician.
 
-| 同一组 94 道题 | 常规 Codex | Martin | Martin 得分更高 / 相同 / 更低 |
+| Same 94 tasks | Standard Codex | Martin | Martin scored higher / tied / lower |
 | --- | ---: | ---: | ---: |
-| 首测 | 306 / 376 | 334 / 376 | 30 / 55 / 9 |
-| 全量复测 | 303 / 376 | 360 / 376 | 46 / 47 / 1 |
+| Initial run | 306 / 376 | 334 / 376 | 30 / 55 / 9 |
+| Full retest | 303 / 376 | 360 / 376 | 46 / 47 / 1 |
 
-每题有 4 个预设评分点，由同模型在独立会话中盲评。两轮沿用相同的常规回答，重新评分时出现了波动。单独测试自动选角，匹配预设职业的任务从 93 题增至 94 题。
+Each task had four predefined criteria. The same model scored anonymized responses in separate sessions. We reused the standard Codex responses, but their scores changed slightly on reassessment. In a separate role-selection test, Martin matched the expected role on 93 of 94 tasks initially and all 94 on retest.
 
-全量复测后又针对 4 个职业复查了 5 道题，得分从 14/20 升至 19/20，单独计分。每个职业的样例很少，结果只反映这些任务。
+After the full retest, a separate follow-up on five tasks across four roles went from 14/20 to 19/20. With so few examples per role, the results describe only these tasks.
 
-[查看评测方法与逐项结果](tests/evaluation/README.md) · [查看全部题目、原始回答和评分](tests/evaluation/cases.json)
+[Evaluation method and task scores](tests/evaluation/README.md) · [Tasks, answers and ratings](tests/evaluation/cases.json)
 
-## 首轮试用
+## Six-task pilot
 
-在六个虚构场景中，用同一模型 `gpt-6.1-terra` 各开两个独立的 Codex 会话。两边可使用原有技能，区别是其中一边在任务前加了 `$martin`。逐题打乱答案顺序，由独立 AI 评审按四个预设要点打分，每项 1 分。
+For each fictional scenario, we opened two separate Codex sessions with the same model. Both could use existing skills. One prompt started with `$martin`. An independent AI reviewer scored the answers in random order, awarding one point for each of four predefined criteria.
 
-| 任务 | 检查内容 | 常规 Codex | 加上 Martin |
+| Task | What the reviewer checked | Standard Codex | Martin |
 | --- | --- | ---: | ---: |
-| 电商周报 | 实收增幅、转化率、客单价影响、对照方法 | 3 | 2 |
-| 库存复测 | 重复操作、响应丢失、数量核对、可追溯记录 | 2 | 3 |
-| 面包店短片 | 片长、拍摄条件、新鲜感、镜头衔接 | 4 | 3 |
-| 旧书交换会 | 分工、排队、热门书分配、拥堵处置 | 2 | 4 |
-| 小数教学 | 单位、具体表征、换题检查、按解释反馈 | 2 | 3 |
-| 售后回复 | 时限、商家行动、回访节点、备选方案 | 1 | 4 |
-| **合计** | | **14** | **19** |
+| Weekly sales report | Revenue growth, conversion, order value, comparison method | 3 | 2 |
+| Inventory regression test | Repeated actions, lost responses, stock counts, traceable records | 2 | 3 |
+| Bakery video | Duration, filming constraints, visible freshness, transitions | 4 | 3 |
+| Book swap | Staffing, queues, popular titles, crowd management | 2 | 4 |
+| Decimal lesson | Place value, visual aids, a new problem, feedback on reasoning | 2 | 3 |
+| Customer reply | Deadline, seller action, follow-up time, fallback plan | 1 | 4 |
+| **Total** | | **14** | **19** |
 
-每题只测一对回答。发布前根据两项退步修订了提示词，数据分析师增加计算复核，导演增加切点设计。复测时原题的增长率从错误的 15% 修正为 15.5%，短片分镜补上了动作衔接。表中保留首轮得分。
+The table preserves the first scores, based on one answer per condition. We revised the two guides that scored lower. On retest, the data analyst corrected the growth rate from 15% to 15.5%, and the director showed how to match the action between shots.
