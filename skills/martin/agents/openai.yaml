@@ -1,4 +1,4 @@
 interface:
   display_name: "百变马丁"
-  short_description: "按任务自动切换 100 种职业视角，也可以直接指定职业来完成工作"
+  short_description: "按任务选择职业，支持手动切换和对比，含 15 个深度职业与 85 个轻量职业"
   default_prompt: "用 $martin 根据任务自动选择职业，帮我完成下面的工作。"
