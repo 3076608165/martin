@@ -2,27 +2,68 @@
 
 # Martin
 
-Martin is a Codex skill that switches between **100 professional roles**. Describe what you want to produce, or choose a role by name. Each role has its own guide for working with the information you provide and checking the result.
+**15 in-depth roles and 85 lightweight roles for Codex.** Let Martin choose a role for your task, name one yourself, or ask two roles to work from the same brief and compare their recommendations.
 
-## Try it in one conversation
+[Role index](skills/martin/references/roles.md) · [Benchmark](tests/benchmark/README.md) · [Version 0.2.0](CHANGELOG.md) · [MIT license](LICENSE)
+
+## Did the improvements carry over to new tasks?
+
+**On 11 new scenarios, scores rose from 32 to 38 out of 44.** Five roles improved, six tied and none scored lower. On the original tasks for those same roles, scores rose from 32 to 43. The new tasks showed a smaller gain, 6 points versus 11.
+
+| Historical comparison · same 11 roles | Before | After | Change |
+| --- | ---: | ---: | ---: |
+| Original tasks used to revise the guides | 32 / 44 | 43 / 44 | +11 |
+| **New scenarios, first use** | **32 / 44** | **38 / 44** | **+6** |
+| Same scenarios after further revisions | 31 / 44 | 42 / 44 | +11 |
+
+The first comparison on new tasks covers 11 of the 41 roles revised in the earlier project. Those roles were selected for weak initial results. Each had only one new task. Differences in difficulty and scoring can affect the five-point gap. The later 31 → 42 comparison reused the questions after they had informed revisions, so it cannot independently confirm the first result.
+
+[Inspect the matched tasks and scoring history](tests/evaluation/README.md#同一批职业换题后表现如何) · [Raw scores](tests/evaluation/cases.json)
+
+The separate [20-task evaluation](#repeated-evaluation-on-20-tasks) below tested the new in-depth guides. Both reviewers gave them lower totals than the previous guides.
+
+## One problem, two perspectives
+
+> `$martin /compare product-manager qa-engineer` We have two person-days to build library desk reservations. Each reader can book one desk at a time. We can't store student IDs. What should we show the librarian tonight?
+
+**The product manager** checks whether the library already has a unique reader code that contains no student ID. If so, start with bookings and cancellations at the counter and track how often a booking succeeds.
+
+**The QA engineer** uses mock code A to book desk 1. Then A tries to book desk 2 and B tries to book desk 1. Both attempts should fail. Once A cancels, B should be able to book desk 1. Check that no student ID appears in the records.
+
+The product manager wants evidence that staff can complete a booking. The QA engineer looks for double bookings, conflicting requests and privacy issues. If the library can't guarantee one code per reader, use mock data for the demo and flag the one-desk limit as unverified.
+
+## Switch roles in one conversation
 
 | Your message | What Martin does |
 | --- | --- |
-| `$martin My bookshop can build one feature this week. Should we add pickup reservations or a reading tracker?` | A product manager weighs customer needs, effort and how to test the choice. |
-| `Sum that up in one paragraph.` | Keeps the same role and reasoning while shortening the answer. |
-| `Now write a pickup notice for readers in under 40 words.` | Switches to customer support and covers when and where to collect the book and what to do if something goes wrong. |
-| `$martin /role qa-engineer Write the most important regression test for pickup reservations.` | Gives steps, expected behavior and evidence to check. |
-| `$martin /auto A staff member will film a 15-second promo on a phone. Give me a shot list.` | Returns to automatic selection. A director plans the action, timing and camera positions. |
+| `$martin Plan a two-day rollout for desk reservations.` | Selects a project manager based on the requested deliverable. |
+| `$martin /role qa-engineer Write one regression test.` | Uses the named role. Chinese names and aliases also work. |
+| `$martin /compare product-manager qa-engineer Review desk reservations.` | Gives two proposals, explains where they differ and identifies what would change the decision. |
+| `$martin /auto Turn this into a training exercise for staff.` | Resumes automatic selection while keeping the numbers, preferences, decisions and constraints. |
+| `Translate the exercise into Chinese.` | Translates the existing text directly. |
+| `$martin /list education` or `$martin /list deep` | Lists roles and English IDs by field or level of detail. |
 
-Use `$martin /list` to browse the catalog or `$martin /list education` to narrow it down. You can also ask Martin to include the selected role and its English ID in the answer.
+The [skill instructions](skills/martin/SKILL.md) load the relevant role guides on demand. Simple factual questions, one-step rewrites, direct translations and continuations can skip role selection. Martin asks before substituting an unlisted role. Selecting a role grants no professional credentials, tool permissions or authority to act externally.
 
 ## Install in Codex
 
-Send this request to Codex.
+Send this request to Codex to install this version.
 
-> Use $skill-installer to install skills/martin from the GitHub repository 3076608165/martin.
+> Use $skill-installer to install skills/martin from the main branch of the GitHub repository 3076608165/martin.
 
-Alternatively, copy the entire [skills/martin](skills/martin) folder to your Codex skills directory. The default destination is `%USERPROFILE%\.codex\skills\martin` on Windows or `~/.codex/skills/martin` on macOS and Linux. Back up any local edits before replacing an existing installation.
+Alternatively, copy the entire [skills/martin](skills/martin) folder to your Codex skills directory. The default destination is `%USERPROFILE%\.codex\skills\martin` on Windows or `~/.codex/skills/martin` on macOS and Linux. Back up any local edits before replacing an existing installation. Restart Codex and run `$martin /list deep` to check the installation. The skill itself only needs to read Markdown files.
+
+## Two levels of detail
+
+Each in-depth guide explains when to use the role, what to check, common mistakes and counterexamples, how to structure the deliverable and when to ask for clarification. The other 85 roles use shorter guides. Martin chooses by task, and you can select any role manually.
+
+| Field | In-depth roles |
+| --- | --- |
+| Product and software | Product manager, QA engineer, backend developer, security engineer, technical writer |
+| Data and business | Data analyst, statistician, machine learning engineer, accountant, e-commerce manager |
+| Education, creative work and professional services | Primary school teacher, director, lawyer, nurse, HR manager |
+
+For example, a [data analyst](skills/martin/references/roles/data-analyst.md) checks denominators, channel mix and changes in metrics. A [statistician](skills/martin/references/roles/statistician.md) checks which observations are independent, how to estimate effects and how much uncertainty remains. Try `$martin /compare data-analyst statistician` to get both perspectives.
 
 ## Browse the 100 roles
 
@@ -41,39 +82,37 @@ Each category links to the [role index](skills/martin/references/roles.md). The 
 | [Manufacturing, warehousing and engineering](skills/martin/references/roles.md#制造仓储与工程) | Warehouse keeper, mechanical engineer, architect |
 | [Health and personal services](skills/martin/references/roles.md#健康生活与个人服务) | Nurse, horticulturist, stylist |
 
-## How it works
+## Repeated evaluation on 20 tasks
 
-Codex follows the [skill instructions](skills/martin/SKILL.md), checks the [role index](skills/martin/references/roles.md) and reads the Markdown guide for the role it selects. It keeps the role when you revise the same work and reconsiders it when the deliverable changes. Start a new conversation with `$martin` to use the skill again.
+All three groups received the task and role name. The baseline used only that information. The other groups also received the previous or revised role guide. Each group produced three answers per task, for 180 answers in total. Two models independently scored anonymized answers.
 
-Martin only needs to read files. Your Codex environment controls which tools and permissions are available. For medical or legal questions, use the guides to organize information and prepare questions for a qualified professional.
+| Reviewer · 20 tasks | Baseline | Previous | Revised | Revised vs. previous · higher / tied / lower |
+| --- | ---: | ---: | ---: | ---: |
+| Same model (out of 240) | 187 | 208 | 204 | 12 / 36 / 12 |
+| Second model (out of 240) | 200 | 220 | 212 | 7 / 42 / 11 |
 
-## Evaluation across 94 roles
+**Both reviewers scored the revised version above the baseline and below the previous version.** Across the 15 revised roles, the first reviewer's score fell from 155 to 147 and the second's from 167 to 156, each out of 180. Scores also varied for the five lightweight roles whose guides stayed the same. Each role had only one task, so these results say little about performance on other tasks.
 
-After an initial six-task pilot, we tested the remaining 94 roles with one task each. We also tried 11 new scenarios to see how the same methods worked in a different context. We revised 41 role guides and clarified when to choose a researcher or a statistician.
+[Scores by role and instructions for rerunning the benchmark](tests/benchmark/README.md) · [Raw responses and scores](tests/benchmark/results.json)
 
-| Same 94 tasks | Standard Codex | Martin | Martin scored higher / tied / lower |
-| --- | ---: | ---: | ---: |
-| Initial run | 306 / 376 | 334 / 376 | 30 / 55 / 9 |
-| Full retest | 303 / 376 | 360 / 376 | 46 / 47 / 1 |
+## Earlier evaluations
 
-Each task had four predefined criteria. The same model scored anonymized responses in separate sessions. We reused the standard Codex responses, but their scores changed slightly on reassessment. In a separate role-selection test, Martin matched the expected role on 93 of 94 tasks initially and all 94 on retest.
+| Round | Standard Codex | Martin | Follow-up |
+| --- | ---: | ---: | --- |
+| Six-task pilot | 14 / 24 | 19 / 24 | A later check of saved responses put the sales report at 2 → 4 and the bakery video at 3 → 4. The other four tasks were not retested. |
+| First run across 94 roles | 306 / 376 | 334 / 376 | A targeted retest covered 38 tasks. We also tried 11 new scenarios. |
+| Full retest across 94 roles | 303 / 376 | 360 / 376 | On reassessment, 16 unchanged baseline responses received different marks on individual criteria. |
 
-After the full retest, a separate follow-up on five tasks across four roles went from 14/20 to 19/20. With so few examples per role, the results describe only these tasks.
+These earlier evaluations used one answer per task in each group. Some tasks helped us revise the prompts. We report those scores separately from the new benchmark. [See the earlier responses and scoring criteria](tests/evaluation/README.md).
 
-[Evaluation method and task scores](tests/evaluation/README.md) · [Tasks, answers and ratings](tests/evaluation/cases.json)
+## Local checks
 
-## Six-task pilot
+Run these commands from the repository root with Python 3.10 or later. The checks run offline without a model or API key. GitHub Actions runs the same checks on pushes and pull requests.
 
-For each fictional scenario, we opened two separate Codex sessions with the same model. Both could use existing skills. One prompt started with `$martin`. An independent AI reviewer scored the answers in random order, awarding one point for each of four predefined criteria.
+```sh
+python scripts/check.py
+python -B -m unittest discover -s tests -v
+python scripts/bench.py --verify tests/benchmark/results.json
+```
 
-| Task | What the reviewer checked | Standard Codex | Martin |
-| --- | --- | ---: | ---: |
-| Weekly sales report | Revenue growth, conversion, order value, comparison method | 3 | 2 |
-| Inventory regression test | Repeated actions, lost responses, stock counts, traceable records | 2 | 3 |
-| Bakery video | Duration, filming constraints, visible freshness, transitions | 4 | 3 |
-| Book swap | Staffing, queues, popular titles, crowd management | 2 | 4 |
-| Decimal lesson | Place value, visual aids, a new problem, feedback on reasoning | 2 | 3 |
-| Customer reply | Deadline, seller action, follow-up time, fallback plan | 1 | 4 |
-| **Total** | | **14** | **19** |
-
-The table preserves the first scores, based on one answer per condition. We revised the two guides that scored lower. On retest, the data analyst corrected the growth rate from 15% to 15.5%, and the director showed how to match the action between shots.
+Generating new responses requires a signed-in Codex CLI and the baseline commit. [See the procedure and limitations](tests/benchmark/README.md).
