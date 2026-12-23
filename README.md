@@ -2,9 +2,11 @@
 
 # Martin
 
-**15 in-depth roles and 85 lightweight roles for Codex.** Let Martin choose a role for your task, name one yourself, or ask two roles to work from the same brief and compare their recommendations.
+**100 lightweight roles for Codex.** Let Martin choose a role for your task, name one yourself, or ask two roles to work from the same brief and compare their recommendations.
 
-[Role index](skills/martin/references/roles.md) · [Benchmark](tests/benchmark/README.md) · [Version 0.2.0](CHANGELOG.md) · [MIT license](LICENSE)
+[Role index](skills/martin/references/roles.md) · [Benchmark](tests/benchmark/README.md) · [Version 0.2.1](CHANGELOG.md) · [MIT license](LICENSE)
+
+**Restored the original 15 lightweight guides.** On the same 15 tasks, two blind reviewers awarded 312/360 to the lightweight guides, 304/360 to the previous in-depth guides and 309/360 to the revision with optional templates. We agreed in advance to keep the revision only if it beat the lightweight guides. [See the decision rule and task scores](tests/benchmark/format-retest.md).
 
 ## Did the improvements carry over to new tasks?
 
@@ -20,7 +22,7 @@ The first comparison on new tasks covers 11 of the 41 roles revised in the earli
 
 [Inspect the matched tasks and scoring history](tests/evaluation/README.md#同一批职业换题后表现如何) · [Raw scores](tests/evaluation/cases.json)
 
-The separate [20-task evaluation](#repeated-evaluation-on-20-tasks) below tested the new in-depth guides. Both reviewers gave them lower totals than the previous guides.
+The separate [20-task evaluation](#repeated-evaluation-on-20-tasks) below tested the original 0.2.0 in-depth guides. Both reviewers gave them lower totals than the previous guides.
 
 ## One problem, two perspectives
 
@@ -41,7 +43,7 @@ The product manager wants evidence that staff can complete a booking. The QA eng
 | `$martin /compare product-manager qa-engineer Review desk reservations.` | Gives two proposals, explains where they differ and identifies what would change the decision. |
 | `$martin /auto Turn this into a training exercise for staff.` | Resumes automatic selection while keeping the numbers, preferences, decisions and constraints. |
 | `Translate the exercise into Chinese.` | Translates the existing text directly. |
-| `$martin /list education` or `$martin /list deep` | Lists roles and English IDs by field or level of detail. |
+| `$martin /list education` | Lists roles and English IDs by field. |
 
 The [skill instructions](skills/martin/SKILL.md) load the relevant role guides on demand. Simple factual questions, one-step rewrites, direct translations and continuations can skip role selection. Martin asks before substituting an unlisted role. Selecting a role grants no professional credentials, tool permissions or authority to act externally.
 
@@ -51,19 +53,7 @@ Send this request to Codex to install this version.
 
 > Use $skill-installer to install skills/martin from the main branch of the GitHub repository 3076608165/martin.
 
-Alternatively, copy the entire [skills/martin](skills/martin) folder to your Codex skills directory. The default destination is `%USERPROFILE%\.codex\skills\martin` on Windows or `~/.codex/skills/martin` on macOS and Linux. Back up any local edits before replacing an existing installation. Restart Codex and run `$martin /list deep` to check the installation. The skill itself only needs to read Markdown files.
-
-## Two levels of detail
-
-Each in-depth guide explains when to use the role, what to check, common mistakes and counterexamples, how to structure the deliverable and when to ask for clarification. The other 85 roles use shorter guides. Martin chooses by task, and you can select any role manually.
-
-| Field | In-depth roles |
-| --- | --- |
-| Product and software | Product manager, QA engineer, backend developer, security engineer, technical writer |
-| Data and business | Data analyst, statistician, machine learning engineer, accountant, e-commerce manager |
-| Education, creative work and professional services | Primary school teacher, director, lawyer, nurse, HR manager |
-
-For example, a [data analyst](skills/martin/references/roles/data-analyst.md) checks denominators, channel mix and changes in metrics. A [statistician](skills/martin/references/roles/statistician.md) checks which observations are independent, how to estimate effects and how much uncertainty remains. Try `$martin /compare data-analyst statistician` to get both perspectives.
+Alternatively, copy the entire [skills/martin](skills/martin) folder to your Codex skills directory. The default destination is `%USERPROFILE%\.codex\skills\martin` on Windows or `~/.codex/skills/martin` on macOS and Linux. Back up any local edits before replacing an existing installation. Restart Codex and run `$martin /list` to check the installation. The skill itself only needs to read Markdown files.
 
 ## Browse the 100 roles
 
@@ -83,6 +73,8 @@ Each category links to the [role index](skills/martin/references/roles.md). The 
 | [Health and personal services](skills/martin/references/roles.md#健康生活与个人服务) | Nurse, horticulturist, stylist |
 
 ## Repeated evaluation on 20 tasks
+
+These are the historical 0.2.0 results, before the optional-template trial.
 
 All three groups received the task and role name. The baseline used only that information. The other groups also received the previous or revised role guide. Each group produced three answers per task, for 180 answers in total. Two models independently scored anonymized answers.
 

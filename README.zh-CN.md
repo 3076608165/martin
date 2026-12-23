@@ -2,9 +2,11 @@
 
 # 百变马丁 · Martin
 
-**15 个深度职业，85 个轻量职业。** 在 Codex 里按任务自动选角、直接指定职业，或让两个职业用同一组材料各给一版方案。
+**100 个轻量职业。** 在 Codex 里按任务自动选角、直接指定职业，或让两个职业用同一组材料各给一版方案。
 
-[职业索引](skills/martin/references/roles.md) · [对照评测](tests/benchmark/README.md) · [版本 0.2.0](CHANGELOG.md) · [MIT 许可](LICENSE)
+[职业索引](skills/martin/references/roles.md) · [对照评测](tests/benchmark/README.md) · [版本 0.2.1](CHANGELOG.md) · [MIT 许可](LICENSE)
+
+**已恢复 15 个职业的原轻量版。** 同一批 15 道题经两位评审重新盲评，原轻量版 312/360，原深度版 304/360，交付模板改为可选后的修订版 309/360。预先约定只有修订版超过原轻量版才保留。[查看判定规则与逐题得分](tests/benchmark/format-retest.md)。
 
 ## 换一道题，改进还在吗？
 
@@ -20,7 +22,7 @@
 
 [查看逐题对照和评分历史](tests/evaluation/README.md#同一批职业换题后表现如何) · [原始得分](tests/evaluation/cases.json)
 
-下方另有一轮[20 题重复评测](#20-题重复评测)，专门比较本版深度提示词。两位评审给新版的总分都低于旧版。
+下方另有一轮[20 题重复评测](#20-题重复评测)，专门比较 0.2.0 最初的深度提示词。两位评审给新版的总分都低于旧版。
 
 ## 从同一个问题看两种判断
 
@@ -41,7 +43,7 @@
 | `$martin /compare 产品经理 测试工程师 评审预约功能` | 分别给出两版方案，再指出分歧和取舍条件 |
 | `$martin /auto 改成给管理员的培训演练` | 清除手动与比较偏好，保留数字、用户偏好、已定决策和禁区 |
 | `把演练步骤直译成英文` | 沿用已有内容，直接翻译 |
-| `$martin /list 教育` 或 `$martin /list deep` | 按领域或深度浏览职业和英文 ID |
+| `$martin /list 教育` | 按领域浏览职业和英文 ID |
 
 [入口说明](skills/martin/SKILL.md)按需加载职业提示词。简单查事实、单步改写、直译和续写可以跳过选角。未收录的职业会提示用户确认。职业设定不会产生现实资质、工具权限或外部操作授权。
 
@@ -51,19 +53,7 @@
 
 > 请用 $skill-installer 从 GitHub 仓库 3076608165/martin 的 main 分支安装 skills/martin。
 
-也可以将 [skills/martin](skills/martin) 整个文件夹复制到用户技能目录。Windows 默认路径是 `%USERPROFILE%\.codex\skills\martin`，macOS 和 Linux 默认路径是 `~/.codex/skills/martin`。若本地有自定义修改，先保留副本。重启 Codex 后用 `$martin /list deep` 检查。日常使用只需要读取 Markdown 文件。
-
-## 两种深度
-
-深度版包含适用范围、必答问题、常见错误和反例、交付骨架、需要暂停并追问的条件。其余 85 个职业保留简明工作方法。两者都按交付目标选择，均可手动指定。
-
-| 领域 | 深度职业 |
-| --- | --- |
-| 产品与软件 | 产品经理、测试工程师、后端工程师、信息安全工程师、技术文档工程师 |
-| 数据与业务 | 数据分析师、统计师、机器学习工程师、会计、电商运营 |
-| 教学、创作与专业服务 | 小学教师、导演、律师、护士、人力资源经理 |
-
-例如，[数据分析师](skills/martin/references/roles/data-analyst.md)核对分母、渠道构成和指标变化，[统计师](skills/martin/references/roles/statistician.md)检查独立观测单位、估计方法与不确定性。需要两者时可用 `$martin /compare 数据分析师 统计师`。
+也可以将 [skills/martin](skills/martin) 整个文件夹复制到用户技能目录。Windows 默认路径是 `%USERPROFILE%\.codex\skills\martin`，macOS 和 Linux 默认路径是 `~/.codex/skills/martin`。若本地有自定义修改，先保留副本。重启 Codex 后用 `$martin /list` 检查。日常使用只需要读取 Markdown 文件。
 
 ## 职业目录
 
@@ -81,6 +71,8 @@
 | [健康、生活与个人服务](skills/martin/references/roles.md#健康生活与个人服务) | 护士、园艺师、服装搭配师 |
 
 ## 20 题重复评测
+
+以下为 0.2.0 的历史结果，早于本轮可选模板试验。
 
 三组都指定职业。常规组只收到任务和职业名，另两组分别读到修订前后的职业提示词。每组每题生成 3 份回答，共 180 份，交给两种模型分别盲评。
 

@@ -33,12 +33,12 @@ def check(refs=REFS):
     errors.extend(f"重复行 {i}" for i, count in ids.items() if count > 1)
     errors.extend(f"缺文件 {i}" for i in sorted(ids.keys() - files))
     errors.extend(f"未索引 {i}" for i in sorted(files - ids.keys()))
-    if len(ids) != 100 or tiers != {"deep": 15, "lite": 85}:
+    if len(ids) != 100 or tiers != {"lite": 100}:
         errors.append(f"预期 100 个职业，实际 {len(ids)} 个，分层为 {dict(tiers)}")
     return errors
 
 
 if __name__ == "__main__":
     issues = check()
-    print("\n".join(issues) or "OK: 100 roles (15 deep, 85 lite)")
+    print("\n".join(issues) or "OK: 100 roles (100 lite)")
     sys.exit(bool(issues))

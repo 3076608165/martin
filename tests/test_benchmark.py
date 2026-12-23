@@ -55,6 +55,18 @@ class BenchmarkTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             bench.validate_reply({"M04": " "}, ["M04"], False)
 
+    def test_answer_first_retest(self):
+        from scripts import retest
+
+        report = bench.read(bench.SUITE / "format-retest.json")
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(retest.summarize(report), {"lite": 312, "deep": 304, "revised": 309})
+        for t in bench.tasks():
+            for judge in bench.JUDGES:
+                orders = [retest.order_for(t["id"], judge, n) for n in range(1, 4)]
+                for position in zip(*orders):
+                    self.assertCountEqual(position, retest.LABELS)
+
     def test_published_results(self):
         report = bench.read(bench.SUITE / "results.json")
         with redirect_stdout(io.StringIO()):
